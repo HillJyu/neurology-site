@@ -195,6 +195,27 @@
       .reserve-card ul { margin: 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
       .reserve-card p:last-child, .reserve-card ul:last-child { margin-bottom: 0; }
 
+      /* ---------- frontier article ---------- */
+      .article-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .article-card .p-no { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent-strong); }
+      .article-card h3 { font-size: 20px; margin: 6px 0 8px; font-family: "Noto Serif SC", serif; line-height: 1.45; }
+      .article-card h3 a { color: var(--ink); text-decoration: none; }
+      @media (hover: hover) { .article-card h3 a:hover { color: var(--accent-strong); } }
+      .article-card p { margin: 0 0 12px; font-size: 15px; color: var(--ink-2); line-height: 1.75; }
+      .article-card .meta { font-size: 13px; color: var(--ink-3); margin-bottom: 14px; }
+      .btn {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px;
+        background: var(--accent); color: var(--accent-ink); border-radius: 999px;
+        text-decoration: none; font-weight: 700; font-size: 15px;
+      }
+      .key-points { list-style: none; margin: 0 0 16px; padding: 0; }
+      .key-points li { padding: 7px 0 7px 18px; position: relative; font-size: 14.5px; color: var(--ink-2); border-bottom: 1px dashed var(--line); }
+      .key-points li:last-child { border-bottom: none; }
+      .key-points li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
       .foot-note { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
       .foot-note a { color: var(--accent-strong); }
 
@@ -237,6 +258,7 @@
       <nav class="topnav" aria-label="本页导航">
         <a href="#about">本站定位</a>
         <a href="#textbooks">教科书比较</a>
+        <a href="#frontier">前沿解读</a>
         <a href="#books">二手书 · 电子书</a>
         <a href="#archive">新知识归档</a>
         <a href="#materials">资料投递</a>
@@ -255,12 +277,12 @@
           <figcaption>神经病学的学习，终究要回到真实的影像与病人身上——配图只用真实照片。</figcaption>
         </figure>
         <h1>神经病学教学知识库</h1>
-        <p class="lede">为医学生准备的神经病学学习站：以国内本科教材为框架，引入经典英文教科书作对照精读，再把不断更新的指南与新知识归档进来。教学内容正在筹备，本页先把站点的定位、教科书比较和后续规划讲清楚。</p>
+        <p class="lede">为医学生准备的神经病学学习站：以国内本科教材为框架，引入经典英文教科书作对照精读，再把不断更新的指南与新知识归档进来。首篇前沿解读已上线，其余讲义正在筹备；本页先把站点的定位、教科书比较和后续规划讲清楚。</p>
         <div class="chip-row">
           <span class="chip">读者：<b>医学生</b></span>
           <span class="chip">主线教材：<b>人卫版《神经病学》</b></span>
           <span class="chip">对照阅读：<b>英文经典教材</b></span>
-          <span class="chip">状态：<b>内容筹备中</b></span>
+          <span class="chip">状态：<b>前沿解读已上线 1 篇</b></span>
         </div>
       </div>
 
@@ -376,6 +398,24 @@
         </ol>
       </section>
 
+      <!-- ================= 前沿解读 ================= -->
+      <section id="frontier">
+        <h2 class="sec-title">前沿解读：教材之外的新研究</h2>
+        <p class="sec-lede">教材讲的是定论，前沿研究讲的是正在发生的改变。这一栏目把值得医学生知道的新研究，用「问题—方法—证据—边界」的方式讲清：哪些结论已被证明，哪些只是初步提示，哪些还没被证明。</p>
+        <article class="article-card">
+          <span class="p-no">重要研究解读 · 2026 年 12 月 10 日</span>
+          <h3><a href="universal-brain-model.html">Universal Brain Model：一个模型读五种脑信号</a></h3>
+          <p class="meta">Meta FAIR · Banville et al.，2026 年 12 月 9 日发布 · EEG / MEG / iEEG / fMRI / fNIRS</p>
+          <p>Meta FAIR 把五种物理性质完全不同的脑活动记录，翻译成同一种 token 语言，用一个共享编码器统一学习：113,100 小时预训练，在 NeuralBench 的五种设备上总分都排第一。癫痫检测 75%、睡眠分期 79%、打字解码 71%——但头条成绩来自尚未发布的 Large 版，临床应用仍是回顾性的。这篇讲义把方法、证据和边界逐项拆开，并附自测题。</p>
+          <ul class="key-points">
+            <li>五种模态如何统一：各自切 token、统一到 MNI 空间与秒级时间，再共享一个 Transformer</li>
+            <li>「混合训练更好」只在 MEG 和 iEEG 上显著，fMRI 甚至 −0.3——跨模态共享尚未被干净证明</li>
+            <li>癫痫检测是离线回顾性分析（会参考未来时段 EEG），不等于实时报警</li>
+          </ul>
+          <a class="btn" href="universal-brain-model.html">读这篇讲义 →</a>
+        </article>
+      </section>
+
       <!-- ================= 二手书交易 · 电子书（预留） ================= -->
       <section id="books">
         <h2 class="sec-title">二手书交易与电子书（板块预留）</h2>
@@ -426,7 +466,7 @@
           <span class="chip">教学病例讨论</span>
         </div>
         <div class="status-note">
-          <p><b>当前状态：尚未启用。</b>自动抓取需要服务器端定时任务持续运行，纯静态页面做不到——这一功能要等站点迁到带后端的部署后上线，届时归档条目会从这里开始累积。在此之前，本页不放任何占位条目。</p>
+          <p><b>当前状态：自动抓取尚未启用，人工归档已开始。</b>自动抓取需要服务器端定时任务持续运行，纯静态页面做不到——这一功能要等站点迁到带后端的部署后上线。在此之前，条目先人工归档：已上线 1 篇「重要研究解读」——<a href="universal-brain-model.html">Universal Brain Model：一个模型读五种脑信号</a>（2026 年 12 月 10 日）。</p>
         </div>
       </section>
 
