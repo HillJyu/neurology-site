@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Meta FAIR 的 Brain Perception Decoder 前沿解读：约 30 秒全皮层 fMRI 重构电影的视频、音轨与对白——方法、证据与四条局限，面向医学生讲清。" />
+    <link rel="canonical" href="https://neurology.ac.cn/brain-perception-decoder.html" />
+    <link rel="icon" href="data:," />
+    <title>Brain Perception Decoder：30 秒 fMRI 重构电影 · 神经病学教学知识库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f5f0;
+        --surface: #fffdf9;
+        --surface-2: #efede6;
+        --ink: #1c2422;
+        --ink-2: #43524d;
+        --ink-3: #71807a;
+        --line: #ddd8cc;
+        --accent: #0e5f52;
+        --accent-strong: #0a4a40;
+        --accent-soft: #e2efe9;
+        --accent-ink: #ffffff;
+        --warn-bg: #fdf3e0;
+        --warn-ink: #7a5410;
+        --shadow: 0 1px 2px rgb(28 36 34 / 0.05), 0 8px 24px -12px rgb(28 36 34 / 0.18);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101614;
+          --surface: #182019;
+          --surface-2: #1f2a22;
+          --ink: #e8ece7;
+          --ink-2: #b3beb4;
+          --ink-3: #84917f;
+          --line: #2e3b31;
+          --accent: #4cc2ab;
+          --accent-strong: #7fd6c2;
+          --accent-soft: #17382f;
+          --accent-ink: #0b201b;
+          --warn-bg: #3a2f16;
+          --warn-ink: #e8c476;
+          --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+      a { color: var(--accent-strong); }
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        padding: 10px 20px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; text-decoration: none; color: var(--ink); }
+      .brand-name { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 19px; letter-spacing: 0.02em; }
+      .brand-sub { font-size: 12.5px; color: var(--ink-3); }
+      .topbar .spacer { flex: 1; }
+      .topnav { display: flex; gap: 4px; flex-wrap: wrap; }
+      .topnav a {
+        color: var(--ink-2); text-decoration: none; font-size: 14.5px; font-weight: 500;
+        padding: 8px 12px; border-radius: 9px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+      @media (hover: hover) { .topnav a:hover { background: var(--surface-2); color: var(--ink); } }
+      main { max-width: 860px; margin: 0 auto; padding: 34px 24px 90px; }
+      .kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent-strong); margin: 0 0 10px; }
+      h1 { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 32px; line-height: 1.35; margin: 0 0 14px; }
+      .meta-line { color: var(--ink-3); font-size: 14px; margin: 0 0 18px; }
+      .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+      .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; color: var(--ink-2); }
+      .chip b { color: var(--accent-strong); }
+      .lede-box {
+        background: var(--accent-soft); border-radius: var(--radius);
+        padding: 18px 22px; margin: 24px 0 8px; font-size: 16px;
+      }
+      .lede-box p { margin: 0; }
+      h2 { font-family: "Noto Serif SC", serif; font-size: 23px; font-weight: 700; margin: 46px 0 12px; }
+      h3 { font-family: "Noto Serif SC", serif; font-size: 18.5px; font-weight: 700; margin: 28px 0 10px; }
+      p { margin: 0 0 14px; color: var(--ink-2); }
+      p b, li b { color: var(--ink); }
+      ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--ink-2); }
+      li { margin-bottom: 8px; }
+      .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); margin: 0 0 18px; }
+      table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+      th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+      thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; color: var(--ink); }
+      tbody tr:last-child td { border-bottom: none; }
+      td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .status-note { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 14px 18px; margin: 18px 0; font-size: 15px; }
+      .status-note p { margin: 0; color: inherit; }
+      .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 8px; }
+      .grade-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+      .grade-card .g-no { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent-strong); }
+      .grade-card h3 { font-size: 16.5px; margin: 4px 0 8px; }
+      .grade-card ul { font-size: 14px; line-height: 1.7; margin: 0; padding-left: 18px; }
+      details.qa { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
+      details.qa summary { cursor: pointer; font-weight: 500; color: var(--ink); }
+      details.qa p { margin: 10px 0 4px; font-size: 15px; }
+      .lecture-figure { margin: 18px 0 22px; }
+      .lecture-figure img {
+        width: 100%; height: auto; display: block; border-radius: var(--radius);
+        border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow);
+      }
+      .lecture-figure figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 9px; line-height: 1.65; }
+      .lecture-figure figcaption b { color: var(--ink-2); }
+      .refs { font-size: 14.5px; }
+      .refs li { margin-bottom: 6px; word-break: break-all; }
+      .back-row { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px;
+        background: var(--accent); color: var(--accent-ink); border-radius: 999px;
+        text-decoration: none; font-weight: 700; font-size: 15px;
+      }
+      .foot-note { margin-top: 28px; font-size: 13px; color: var(--ink-3); }
+      @media (max-width: 820px) {
+        main { padding: 24px 18px 70px; }
+        h1 { font-size: 26px; }
+        h2 { font-size: 20px; margin-top: 38px; }
+        .grade { grid-template-columns: 1fr; }
+        .brand-sub { display: none; }
+        .table-scroll { overflow-x: visible; border: none; box-shadow: none; background: none; }
+        table, tbody, tr, td { display: block; width: 100%; }
+        thead { display: none; }
+        tbody tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 0; margin-bottom: 12px; }
+        td { border-bottom: none; padding: 6px 16px; }
+        td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-3); margin-bottom: 2px; }
+        td:first-child::before { display: none; }
+        td:first-child { font-weight: 700; color: var(--ink); padding-top: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-name">神经病学教学知识库</span>
+        <span class="brand-sub">面向医学生 · neurology.ac.cn</span>
+      </a>
+      <div class="spacer"></div>
+      <nav class="topnav" aria-label="本站导航">
+        <a href="/#about">本站定位</a>
+        <a href="/#textbooks">教科书比较</a>
+        <a href="/#frontier">前沿解读</a>
+        <a href="/#archive">新知识归档</a>
+        <a href="/#materials">资料投递</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <p class="kicker">前沿解读 · 重要研究解读</p>
+        <h1>Brain Perception Decoder：30 秒 fMRI，重构你正在看的电影</h1>
+        <p class="meta-line">研究：Careil, Raugel et al., <i>Brain Perception Decoder: Reconstructing Long-Form Videos, Sounds and Language from fMRI</i>，Meta FAIR，2026 年 12 月发布（手稿，未经同行评审）· 本页整理于 2026 年 12 月 14 日</p>
+        <div class="chip-row">
+          <span class="chip">模态：<b>fMRI → 视频 · 声音 · 语言</b></span>
+          <span class="chip">关键词：<b>生成式解码 · 脑表征 · 意识评估边界</b></span>
+          <span class="chip">阅读对象：<b>医学生</b></span>
+        </div>
+        <div class="lede-box">
+          <p><b>一句话结论：</b>给约 30 秒全皮层 fMRI，模型能同时重构这 30 秒电影的视频、音轨与对白文本，常常保住场景的大意；但在像素、波形、词的层面都不准确。它重构的是志愿者正在看的公开电影，不是私人想法、意图或记忆，更不是读心或临床工具。</p>
+        </div>
+        <p class="foot-note">【真实照片位置】此处预留一张真实照片（如 fMRI 扫描间或实验场景），由站长提供；本站不使用 AI 图片。</p>
+
+        <h2>1. 数据：4 个人，在扫描仪里看了 60 多小时电影</h2>
+        <p>数据来自公开的 Courtois NeuroMod 数据集（Algonauts 2025 挑战赛发布部分），本研究是对公开数据的再分析，没有新招募志愿者。4 名健康志愿者在 3T 扫描仪中观看《老友记》第 1–6 季、三部电影（《谍影重重 3》《华尔街之狼》《隐藏人物》）和约 50 分钟 BBC 纪录片《生命》，全部为英文材料。fMRI 的 TR 为 1.49 秒、体素 2 mm；数据总量 262.5 小时 fMRI（人均 65.6 小时），对应 60 多小时视听刺激、66,256 个句子。原始采集经蒙特利尔研究伦理委员会批准，参与者书面同意公开共享数据。</p>
+
+        <h2>2. 方法：先预测「特征」，再让生成模型渲染</h2>
+        <p>重构分两步，理解这一步是理解全部结果与局限的钥匙：</p>
+        <ol>
+          <li><b>解码器预测潜在表征（latent）。</b>它不直接画像素，而是预测「预训练编码器读这段刺激时会产生的向量」：视频用 V-JEPA 2.1（运动与场景动态）和 CLIP（单帧语义），声音用 CLAP，语言用 Muse Glimmer 30B。输入是 20 个 TR、即 29.8 秒的全皮层 fMRI 窗口，先经微调的 Universal Brain Model 编码，再经个体特异层与时间 Transformer，逐 TR 输出三模态的潜在表征。为对齐血氧响应延迟，刺激与晚 3 个 TR（4.47 秒）的 fMRI 配对。</li>
+          <li><b>生成器渲染。</b>LTX-Video（及 LTX-2.5 精修）生成视频，AudioLDM 生成音轨，Muse Glimmer 30B 写出对白文本。生成器事先只用刺激数据（无 fMRI）适配过。</li>
+        </ol>
+        <p>一句话：<b>脑信号决定场景里有什么，生成模型决定它长什么样</b>。后者会用自己学到的世界知识补齐细节——这正是下面局限二的来源。</p>
+
+        <h2>3. 结果：大意保得住，细节保不住</h2>
+        <p>主指标是「生成检索分」：重构片段能否在所有候选片段中认出自己对应的原片段（0.5 为随机水平，1 为完美）。每个 29.8 秒窗口由单个志愿者单次观看的 fMRI 解码，不做跨人平均。</p>
+        <ul>
+          <li><b>同分布测试</b>（测试片段来自训练中见过的剧集/电影的新片段）：视频 0.889、声音 0.935、语言 0.883；各模态此前最佳方法为 0.645、0.852、0.696。17 项指标中 16 项显著优于所有基线，唯一例外是衡量声音自然度的 FAD。</li>
+          <li><b>留出整部电影测试</b>（整部片子从未进训练）：视频 0.687、声音 0.796、语言 0.731；基线为 0.549、0.708、0.634。分数普降说明解码器确实受益于熟悉角色、地点与声音——但作者做了防泄漏检查：近重复画面占同分布测试时间不足 1%，且视频生成器适配数据中含《老友记》或四部电影片段的 110,555 段（0.05%）已预先剔除。</li>
+          <li><b>概念核查</b>：作者用多模态大模型当「AI 裁判」，先在验证集上自动发现概念（如「两人拥抱」「笑声」），冻结清单后在从未参与发现与训练的测试片段上逐一验证。四人合并：视频概念 94/96、声音 77/81、语言 80/113 通过验证；打乱配对的对照至多每模态通过 1 个。语言概念（多为对白大意）验证率明显低于视频与声音。</li>
+          <li><b>对白的真实样子</b>：原台词大意是「这账单不对劲」，解码写成近义句——意思在，词不在，名字和数字都会变。视频能还原场景构成（两人一起读信、办公室演讲、关灯后房间变暗），还原不了人物身份。</li>
+        </ul>
+        <p>对医学生的读法：这项工作证明，自然观看时全皮层 fMRI 中确实携带了可读出的、跨模态的场景信息，且信息分布在全皮层、多个时间尺度上；但「能认出是哪一幕」与「逐帧逐词还原」是两回事，检索分高不等于重构忠实。</p>
+
+        <h2>4. 四条局限</h2>
+        <ol>
+          <li><b>只有 4 名志愿者。</b>每人几十小时在 fMRI 研究里已属罕见的密集采样，但样本量决定了结论能否推广到其他人、其他人群仍未知；且解码器跨人迁移很差——把一人的解码器直接用到未见过的人身上，只能保留其本人解码器高于随机部分得分的 41%–55%，用新被试 5% 的训练数据微调后恢复到 77%–90%。也就是说，它需要「为每个人单独训练」。</li>
+          <li><b>生成模型会补入原片没有的细节。</b>作者明确承认：生成先验会加入「合理但虚假的细节」（plausible but spurious details），例如一个人坐着，画面可能多出一把幻觉的椅子；重构还继承训练数据（情景喜剧为主）与生成模型自身的偏倚。看到的重构里，分不清哪部分来自脑、哪部分来自生成模型的想象。</li>
+          <li><b>代码尚未发布。</b>官方仓库目前只有论文与演示，代码承诺「论文接收后」以 MIT 协议发布。现阶段外部研究者无法复现、无法独立核查；手稿也未经同行评审，数字应按预印本口径引用。</li>
+          <li><b>昏迷感知设想仍属初步。</b>作者提出，未来或可帮助识别「无行为反应但有意识」的患者——这是展望，不是已验证的临床工具。本研究用的是健康志愿者、数十小时扫描、主动配合与知情同意；fMRI 本身是缓慢、间接的血氧信号，离床旁、实时、个体化的意识评估还有很长的路。不得把本研究写成读心技术或临床可用结论。</li>
+        </ol>
+
+        <h2>5. 伦理边界（作者自述）</h2>
+        <p>作者认为当前滥用风险主要受物理条件限制：无创信号信噪比低，需要在数吨重的扫描仪里采集数小时，且因跨人迁移差，必须在当事人知情、同意、主动配合下进行；解码的也只是公开刺激（正在看的电影），私人想法、意图与回忆用 fMRI 解码要困难得多。</p>
+
+        <h2>参考链接</h2>
+        <ul class="refs">
+          <li>论文 PDF：<a href="https://github.com/facebookresearch/brain-perception-decoder/blob/main/paper/brain_perception_decoder.pdf">https://github.com/facebookresearch/brain-perception-decoder/blob/main/paper/brain_perception_decoder.pdf</a></li>
+          <li>代码仓库（代码承诺论文接收后发布）：<a href="https://github.com/facebookresearch/brain-perception-decoder">https://github.com/facebookresearch/brain-perception-decoder</a></li>
+          <li>在线 Demo：<a href="https://aidemos.atmeta.com/brain-perception-decoder">https://aidemos.atmeta.com/brain-perception-decoder</a></li>
+          <li>上一篇讲义：<a href="universal-brain-model.html">Universal Brain Model：一个模型读五种脑信号</a></li>
+        </ul>
+
+        <div class="back-row">
+          <a class="btn" href="/#frontier">← 回到前沿解读栏目</a>
+          <a href="/">回首页</a>
+        </div>
+        <p class="foot-note">本页为教学解读，供医学生学习使用，不替代临床诊疗决策；文中数字均来自上述手稿与官方仓库，整理于 2026 年 12 月 14 日，并于同日对照手稿 PDF 原文逐项复核（4 名志愿者、262.5 小时、66,256 句、29.8 秒窗口、生成检索与概念验证等数字均与原文一致）。手稿未经同行评审，代码尚未发布。</p>
+      </article>
+    </main>
+  </body>
+</html>
