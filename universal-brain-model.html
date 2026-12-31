@@ -113,6 +113,13 @@
       details.qa { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
       details.qa summary { cursor: pointer; font-weight: 500; color: var(--ink); }
       details.qa p { margin: 10px 0 4px; font-size: 15px; }
+      .lecture-figure { margin: 18px 0 22px; }
+      .lecture-figure img {
+        width: 100%; height: auto; display: block; border-radius: var(--radius);
+        border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow);
+      }
+      .lecture-figure figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 9px; line-height: 1.65; }
+      .lecture-figure figcaption b { color: var(--ink-2); }
       .refs { font-size: 14.5px; }
       .refs li { margin-bottom: 6px; word-break: break-all; }
       .back-row { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -185,6 +192,10 @@
           </table>
         </div>
         <p>过去的做法是每种设备各训一个模型、各用一套工具链，一个领域的突破很难迁移到另一个领域。这项研究赌的是：五种信号背后是同一个大脑，能不能学出一个<b>共享的脑活动表征</b>，像语言和视觉领域的基础模型那样，先大规模预训练、再迁移到具体任务。</p>
+        <figure class="lecture-figure">
+          <img src="assets/ubm-fig1-modalities.svg" alt="五种脑信号记录方式对比示意图：EEG、MEG、iEEG、fMRI、fNIRS 测的物理量与时空特点各异" loading="lazy">
+          <figcaption><b>图 1（示意图）</b>五种记录方式测的物理量、时间与空间特点各异，这正是统一建模的难点所在。</figcaption>
+        </figure>
 
         <h2>2. 方法：三步把五种信号变成一种语言</h2>
         <h3>第一步：各自切成 token，并打上“时空标签”</h3>
@@ -206,6 +217,10 @@
 
         <h3>第三步：下游任务只加一个小“读出头”</h3>
         <p>预训练好的编码器把一段记录变成一串向量（每个通道×时间片一个 768 维 token）。做具体任务时，把这些向量平均或用注意力池化，再接一个简单分类/回归头；可以冻结编码器只训读出头，也可以整体微调。</p>
+        <figure class="lecture-figure">
+          <img src="assets/ubm-fig2-pipeline.svg" alt="Universal Brain Model 方法流水线示意图：五种信号 token 化加时空标签，遮蔽预训练，共享编码器跨任务复用" loading="lazy">
+          <figcaption><b>图 2（示意图）</b>方法流水线：各自 token 化并打时空标签 → 遮住 75% 预训练 → 一个共享编码器， 下游任务只加小读出头。</figcaption>
+        </figure>
 
         <h2>3. 怎么评测：NeuralBench</h2>
         <p>团队把自家基准 NeuralBench 扩展到五种设备：74 个任务、132 个“任务×设备”组合、99 个公开数据集，与 60 个已有基础模型和任务专用模型比较。每个任务的分数以“简单基线 = 0、完美预测 = 100”标定，再按 7 个领域等权平均——所以总分 46.9 不是准确率 46.9%。</p>
@@ -302,6 +317,27 @@
         <details class="qa">
           <summary>5. 当前下载的 v0.1 Base 权重与论文头条成绩是什么关系？</summary>
           <p>头条成绩来自未发布的 308M Large 版；v0.1 仅用部分预训练研究重新训练，权重与论文实验中的 Base 不同，所以目前外部还无法复现头条数字。</p>
+        </details>
+
+<details class="qa">
+          <summary>6. MEG 只占预训练总时长约 1.4%，为什么约占训练片段的 15%？这与混合训练的结果有什么关系？</summary>
+          <p>预训练数据分布极不均衡（总约 113,100 小时，iEEG 约 61,100 小时、EEG 约 42,300 小时，MEG 只有 1,600 小时），训练时对采样加权，避免 MEG 被电信号数据淹没。混合训练对照中 MEG 提升 +2.9 且显著——合理解读是 MEG 与 EEG 信号源高度重叠，42,300 小时 EEG 数据帮了数据量小的 MEG；但这仍受片段数混杂与单种子限制，不能干净地归因于“共享表征”。</p>
+        </details>
+        <details class="qa">
+          <summary>7. MEG 打字解码“字符准确率中位数 71%”解码的到底是什么？为什么不能读作“读心”？</summary>
+          <p>解码的是健康受试者实际在键盘上打字的动作（23 人，测试集 26 个句子、与训练集 84 句不重叠），不是想象中的语言；且模型与对照的 Brain2Qwerty v1（63%）都经过同一个语言模型 Llama-3.2-3B 纠错。它证明运动相关信号可被跨受试者解码，但离闭锁综合征患者的无障碍沟通还有距离。</p>
+        </details>
+        <details class="qa">
+          <summary>8. 图像检索 fMRI 首选准确率 15.9%（随机 1%）应如何评价？</summary>
+          <p>任务是从 100 张候选图中选出受试者看过的那张，随机水平是 1%，fMRI 15.9%、EEG 6.6%、MEG 5.4% 均显著高于随机，说明编码器确实保留了视觉刺激信息；但 15.9% 意味着约六分之五仍选错，离“读心”很远——这是“信息存在”与“信息可用”之间的差距。</p>
+        </details>
+        <details class="qa">
+          <summary>9. NeuralBench 如何防数据泄漏？132 个“任务×设备”组合里有几组需要特别留意？</summary>
+          <p>132 个组合中 95 个所用数据集未进入预训练；其余 37 个虽有部分数据用于预训练，但验证集与测试集被单独留出。读结果时应优先看那 95 组完全未见数据的成绩，37 组即便留出了测试集，也更接近“见过同分布数据”的条件。</p>
+        </details>
+        <details class="qa">
+          <summary>10. 为什么说这项研究“强弱分化”明显？举两个数字说明。</summary>
+          <p>在视觉、听觉、语言、运动、执行功能等感知-认知任务上，它在 86 个组合中拿了 52 个第一（如颅内握力估计相关系数 0.65，岭回归只有 0.39）；但在临床与个体特质任务上只拿了 28 个中的 6 个，论文自己承认个体特质预测与受试者层面的临床诊断“仍然有限”。即：对“正在感知/做什么”解码强，对“这个人是谁、有什么病”解码弱。</p>
         </details>
 
         <h2>参考链接</h2>
